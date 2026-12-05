@@ -1,0 +1,23 @@
+services:
+  dashboard:
+    build: .
+    image: influxdb-mobile-dashboard
+    env_file: .env
+    environment:
+      # Inside the container the app always listens on 3000; change the published port with DASHBOARD_PORT.
+      HOST: 0.0.0.0
+      PORT: "3000"
+    ports:
+      - "${DASHBOARD_PORT:-3000}:3000"
+    restart: unless-stopped
+    # Lets INFLUX_URL=http://host.docker.internal:8086 reach an InfluxDB running on the host
+    # (or one in another container that publishes port 8086).
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    # If InfluxDB runs in Docker, you can instead join its network and use INFLUX_URL=http://<container-name>:8086:
+    # networks: [influx]
+
+# networks:
+#   influx:
+#     external: true
+#     name: <influxdb network name, see `docker network ls`>
