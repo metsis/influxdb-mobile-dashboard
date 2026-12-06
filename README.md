@@ -59,6 +59,11 @@ Check it: `curl http://localhost:3000/api/health` should return `{"ok":true,"inf
 
 Update after pulling changes: `docker compose up -d --build`.
 
+To build on local machine:
+
+`docker buildx build --platform linux/arm64 -t [app-name]:latest --load .`
+`docker save [app-name]:latest | gzip | ssh [destination] 'gunzip | docker load'`
+
 ## Tailscale
 
 With Tailscale installed on the server:
