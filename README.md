@@ -106,3 +106,4 @@ web/src/components/       SensorCard, Sparkline (SVG), TimeSeriesChart (uPlot), 
 | `GET /api/compare?field=temperature&range=7d` | one field across all sensors |
 
 `range` is one of `6h`, `24h`, `7d`, `30d`, downsampled with `aggregateWindow(mean)` to roughly 150–200 points.
+
